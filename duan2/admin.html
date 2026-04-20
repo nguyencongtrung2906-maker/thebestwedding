@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Hệ Thống | Best Wedding</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Kiểm tra quyền truy cập ngay lập tức trước khi render body
+        (function() {
+            const user = JSON.parse(localStorage.getItem('weddingUser'));
+            if (!user || user.role !== 'admin') {
+                alert('Bạn không có quyền truy cập vào trang quản trị!');
+                window.location.href = 'index.html';
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                BEST WEDDING <br>
+                <small style="font-size: 10px; color: #888; letter-spacing: 2px;">ADMIN PANEL</small>
+            </div>
+            <nav class="admin-nav">
+                <ul>
+                    <li><div class="admin-nav-link active" data-tab="dashboard" onclick="switchAdminTab('dashboard')"><i class="fa-solid fa-chart-line"></i> Tổng quan</div></li>
+                    <li><div class="admin-nav-link" data-tab="products" onclick="switchAdminTab('products')"><i class="fa-solid fa-tags"></i> Sản phẩm</div></li>
+                    <li><div class="admin-nav-link" data-tab="categories" onclick="switchAdminTab('categories')"><i class="fa-solid fa-layer-group"></i> Danh mục</div></li>
+                    <li><div class="admin-nav-link" data-tab="orders" onclick="switchAdminTab('orders')"><i class="fa-solid fa-cart-shopping"></i> Đơn hàng</div></li>
+                    <li><div class="admin-nav-link" data-tab="customers" onclick="switchAdminTab('customers')"><i class="fa-solid fa-users"></i> Khách hàng</div></li>
+                    <li style="margin-top: 50px;"><a href="index.html" class="admin-nav-link" style="color: #e74c3c;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Thoát</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <h1 id="pageTitle">Tổng Quan Hệ Thống</h1>
+                <div class="admin-user-info">
+                    <span>Xin chào, <strong>Admin</strong></span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=5C4033&color=fff" alt="Admin" class="admin-user-img">
+                </div>
+            </header>
+
+            <!-- Dashboard Pane -->
+            <div id="pane-dashboard" class="admin-pane active">
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon icon-sales"><i class="fa-solid fa-dollar-sign"></i></div>
+                        <div class="stat-info">
+                            <span>Doanh thu tháng</span>
+                            <p>125.400.000 ₫</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon icon-orders"><i class="fa-solid fa-bag-shopping"></i></div>
+                        <div class="stat-info">
+                            <span>Đơn hàng mới</span>
+                            <p>42</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon icon-users"><i class="fa-solid fa-user-plus"></i></div>
+                        <div class="stat-info">
+                            <span>Khách hàng</span>
+                            <p>856</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon icon-products"><i class="fa-solid fa-gem"></i></div>
+                        <div class="stat-info">
+                            <span>Sản phẩm</span>
+                            <p id="totalProductCount">24</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Đơn hàng gần đây</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Sản phẩm</th>
+                                <th>Ngày đặt</th>
+                                <th>Trạng thái</th>
+                                <th>Tổng tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#BW-1209</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>Váy Cưới Silk Minimalist</td>
+                                <td>28/03/2024</td>
+                                <td><span class="status-badge status-active">Đang xử lý</span></td>
+                                <td>15.000.000 ₫</td>
+                            </tr>
+                            <tr>
+                                <td>#BW-1208</td>
+                                <td>Trần Thị B</td>
+                                <td>Vest Nâu Bespoke</td>
+                                <td>27/03/2024</td>
+                                <td><span class="status-badge status-active">Đã giao</span></td>
+                                <td>8.500.000 ₫</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Pane -->
+            <div id="pane-products" class="admin-pane" style="display: none;">
+                <div class="admin-header" style="margin-bottom: 20px;">
+                    <h3>Danh Sách Sản Phẩm</h3>
+                    <button class="admin-btn-primary" onclick="openProductModal()">
+                        <i class="fa-solid fa-plus"></i> Thêm Sản Phẩm Mới
+                    </button>
+                </div>
+                <div class="admin-card">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hình ảnh</th>
+                                <th>Sản phẩm</th>
+                                <th>Phân loại</th>
+                                <th>Giá bán</th>
+                                <th>Tồn kho</th>
+                                <th>Ngày tạo</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductList">
+                            <!-- JS iterates products here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Categories Pane -->
+            <div id="pane-categories" class="admin-pane" style="display: none;">
+                <div class="admin-header" style="margin-bottom: 20px;">
+                    <h3>Quản Lý Danh Mục</h3>
+                    <button class="admin-btn-primary" onclick="openCategoryModal()">
+                        <i class="fa-solid fa-plus"></i> Thêm Danh Mục Mới
+                    </button>
+                </div>
+                <div class="admin-card">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mã DM</th>
+                                <th>Tên danh mục</th>
+                                <th>Số sản phẩm</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCategoryList">
+                            <!-- JS iterates categories here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Pane -->
+            <div id="pane-orders" class="admin-pane" style="display: none;">
+                <div class="admin-header">
+                    <h3>Quản lý Đơn hàng</h3>
+                    <div class="admin-filters">
+                        <select class="status-select">
+                            <option>Tất cả trạng thái</option>
+                            <option>Đang xử lý</option>
+                            <option>Đã giao hàng</option>
+                            <option>Đã hủy</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Ngày đặt</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#BW-1209</td>
+                                <td><strong>Nguyễn Văn A</strong></td>
+                                <td>28/03/2024</td>
+                                <td>15.000.000 ₫</td>
+                                <td><span class="status-badge status-active">Đang xử lý</span></td>
+                                <td><button class="btn-sm btn-edit" onclick="viewOrderDetail('#BW-1209')"><i class="fa-solid fa-eye"></i> Chi tiết</button></td>
+                            </tr>
+                            <tr>
+                                <td>#BW-1208</td>
+                                <td><strong>Trần Thị B</strong></td>
+                                <td>27/03/2024</td>
+                                <td>8.500.000 ₫</td>
+                                <td><span class="status-badge status-active" style="background: #e8f5e9; color: #2e7d32;">Đã hoàn thành</span></td>
+                                <td><button class="btn-sm btn-edit" onclick="viewOrderDetail('#BW-1208')"><i class="fa-solid fa-eye"></i> Chi tiết</button></td>
+                            </tr>
+                            <tr>
+                                <td>#BW-1207</td>
+                                <td><strong>Lê Văn C</strong></td>
+                                <td>26/03/2024</td>
+                                <td>22.500.000 ₫</td>
+                                <td><span class="status-badge status-inactive" style="background: #ffebee; color: #d32f2f;">Đã hủy</span></td>
+                                <td><button class="btn-sm btn-edit" onclick="viewOrderDetail('#BW-1207')"><i class="fa-solid fa-eye"></i> Chi tiết</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers Pane -->
+            <div id="pane-customers" class="admin-pane" style="display: none;">
+                <div class="admin-header">
+                    <h3>Danh sách Khách hàng</h3>
+                </div>
+                <div class="admin-card">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Họ tên</th>
+                                <th>Email</th>
+                                <th>Số điện thoại</th>
+                                <th>Ngày tham gia</th>
+                                <th>Đơn hàng</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#KH-001</td>
+                                <td><strong>Nguyễn Văn A</strong></td>
+                                <td>anguyen@gmail.com</td>
+                                <td>0901234567</td>
+                                <td>01/01/2024</td>
+                                <td>2 đơn</td>
+                                <td><button class="btn-sm btn-edit" onclick="viewCustomerOrders('#KH-001')"><i class="fa-solid fa-file-invoice"></i> Xem đơn</button></td>
+                            </tr>
+                            <tr>
+                                <td>#KH-002</td>
+                                <td><strong>Trần Thị B</strong></td>
+                                <td>btran@yahoo.com</td>
+                                <td>0987654321</td>
+                                <td>15/02/2024</td>
+                                <td>1 đơn</td>
+                                <td><button class="btn-sm btn-edit" onclick="viewCustomerOrders('#KH-002')"><i class="fa-solid fa-file-invoice"></i> Xem đơn</button></td>
+                            </tr>
+                            <tr>
+                                <td>#KH-003</td>
+                                <td><strong>Phạm Minh D</strong></td>
+                                <td>dpham@outlook.com</td>
+                                <td>0912223334</td>
+                                <td>10/03/2024</td>
+                                <td>0 đơn</td>
+                                <td><button class="btn-sm btn-edit" onclick="viewCustomerOrders('#KH-003')"><i class="fa-solid fa-file-invoice"></i> Xem đơn</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailModal" class="admin-modal-overlay">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3 id="modalOrderID">Chi Tiết Đơn Hàng #BW-1209</h3>
+                <button class="close-modal" onclick="closeAdminModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div class="detail-row">
+                    <span class="detail-label">Khách hàng:</span>
+                    <span class="detail-value" id="modalCustomerName">Nguyễn Văn A</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Ngày đặt:</span>
+                    <span class="detail-value" id="modalOrderDate">28/03/2024</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Trạng thái:</span>
+                    <span class="detail-value"><span class="status-badge status-active" id="modalOrderStatus">Đang xử lý</span></span>
+                </div>
+
+                <div class="modal-order-items">
+                    <h4 style="margin-bottom: 15px;">Danh sách sản phẩm</h4>
+                    <div id="modalItemsList">
+                        <div class="modal-item-card">
+                            <img src="assets/product1.png" alt="Sản phẩm">
+                            <div class="modal-item-info">
+                                <h4>Váy Cưới Silk Minimalist</h4>
+                                <p>SL: 1 x 15,000,000 ₫</p>
+                            </div>
+                            <strong>15,000,000 ₫</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-row" style="margin-top: 25px; border-top: 1px dashed #ddd; padding-top: 15px;">
+                    <span class="detail-label" style="font-size: 18px;">Tổng thanh toán:</span>
+                    <span class="detail-value" style="font-size: 20px; color: var(--primary-color);" id="modalOrderTotal">15,000,000 ₫</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- Customer Orders Modal -->
+    <div id="customerOrdersModal" class="admin-modal-overlay">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3 id="modalCustomerTitle">Đơn Hàng Của Khách Hàng</h3>
+                <button class="close-modal" onclick="closeCustomerModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerOrdersList">
+                        <!-- JS populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product CRUD Modal -->
+    <div id="productModal" class="admin-modal-overlay">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3 id="productModalTitle">Thêm Sản Phẩm Mới</h3>
+                <button class="close-modal" onclick="closeProductModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <form id="productForm" class="auth-form" onsubmit="saveProduct(event)">
+                    <div class="info-grid">
+                        <div class="form-group full-width">
+                            <label for="prodName">Tên sản phẩm</label>
+                            <input type="text" id="prodName" required placeholder="Ví dụ: Váy Cưới Silk Minimalist">
+                        </div>
+                        <div class="form-group">
+                            <label for="prodPrice">Giá bán (VNĐ)</label>
+                            <input type="number" id="prodPrice" required placeholder="15000000">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Hình ảnh sản phẩm (Tối đa 3 ảnh)</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 10px;">
+                                <!-- Image 1 -->
+                                <div class="image-upload-box" style="border: 1px dashed #ddd; padding: 10px; border-radius: 5px; text-align: center;">
+                                    <span style="display: block; font-size: 12px; margin-bottom: 5px; color: #666;">Ảnh chính</span>
+                                    <button type="button" class="btn-sm btn-edit" onclick="triggerImageUpload('prodImgFile')" style="background: #fdfaf7; border: 1px solid #ddd; width: 100%;">
+                                        <i class="fa-solid fa-image"></i> Chọn ảnh
+                                    </button>
+                                    <span id="chosenFileName" style="display: block; font-size: 11px; color: #888; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Chưa chọn file</span>
+                                    <input type="file" id="prodImgFile" accept="image/*" style="display: none;" onchange="handleImageSelection(this, 'prodImg', 'chosenFileName')">
+                                    <input type="hidden" id="prodImg" value="">
+                                </div>
+                                <!-- Image 2 -->
+                                <div class="image-upload-box" style="border: 1px dashed #ddd; padding: 10px; border-radius: 5px; text-align: center;">
+                                    <span style="display: block; font-size: 12px; margin-bottom: 5px; color: #666;">Ảnh phụ 1</span>
+                                    <button type="button" class="btn-sm btn-edit" onclick="triggerImageUpload('prodImgFile2')" style="background: #fdfaf7; border: 1px solid #ddd; width: 100%;">
+                                        <i class="fa-solid fa-image"></i> Chọn ảnh
+                                    </button>
+                                    <span id="chosenFileName2" style="display: block; font-size: 11px; color: #888; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Chưa chọn file</span>
+                                    <input type="file" id="prodImgFile2" accept="image/*" style="display: none;" onchange="handleImageSelection(this, 'prodImg2', 'chosenFileName2')">
+                                    <input type="hidden" id="prodImg2" value="">
+                                </div>
+                                <!-- Image 3 -->
+                                <div class="image-upload-box" style="border: 1px dashed #ddd; padding: 10px; border-radius: 5px; text-align: center;">
+                                    <span style="display: block; font-size: 12px; margin-bottom: 5px; color: #666;">Ảnh phụ 2</span>
+                                    <button type="button" class="btn-sm btn-edit" onclick="triggerImageUpload('prodImgFile3')" style="background: #fdfaf7; border: 1px solid #ddd; width: 100%;">
+                                        <i class="fa-solid fa-image"></i> Chọn ảnh
+                                    </button>
+                                    <span id="chosenFileName3" style="display: block; font-size: 11px; color: #888; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Chưa chọn file</span>
+                                    <input type="file" id="prodImgFile3" accept="image/*" style="display: none;" onchange="handleImageSelection(this, 'prodImg3', 'chosenFileName3')">
+                                    <input type="hidden" id="prodImg3" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodCategory">Danh mục</label>
+                            <select id="prodCategory" class="status-select" required style="width: 100%; height: 45px;">
+                                <!-- JS populated -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prodGender">Giới tính</label>
+                            <select id="prodGender" class="status-select" required style="width: 100%; height: 45px;">
+                                <option value="nu">Nữ</option>
+                                <option value="nam">Nam</option>
+                                <option value="couple">Cặp Đôi</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="prodDesc">Mô tả sản phẩm</label>
+                            <textarea id="prodDesc" class="status-select" style="width: 100%; height: 100px; padding: 10px; resize: none;" placeholder="Mô tả chi tiết về sản phẩm..."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 10px; font-size: 14px;">Quản lý kho theo Size</h4>
+                        <table class="admin-table" style="font-size: 13px;">
+                            <thead>
+                                <tr>
+                                    <th>Kích thước</th>
+                                    <th>Số lượng (Stock)</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="formInventoryList">
+                                <!-- JS Populated dynamically in modal open -->
+                            </tbody>
+                        </table>
+                        <button type="button" class="btn-sm btn-edit" style="margin-top: 10px;" onclick="addSizeToForm()">
+                            <i class="fa-solid fa-plus"></i> Thêm Size
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 25px; display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" class="admin-btn-primary" style="background: #999;" onclick="closeProductModal()">Hủy</button>
+                        <button type="submit" class="admin-btn-primary">Lưu Sản Phẩm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category CRUD Modal -->
+    <div id="categoryModal" class="admin-modal-overlay">
+        <div class="admin-modal" style="width: 450px;">
+            <div class="admin-modal-header">
+                <h3 id="categoryModalTitle">Thêm Danh Mục Mới</h3>
+                <button class="close-modal" onclick="closeCategoryModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <form id="categoryForm" class="auth-form" onsubmit="saveCategory(event)">
+                    <div class="form-group">
+                        <label for="catName">Tên danh mục</label>
+                        <input type="text" id="catName" required placeholder="Ví dụ: Váy Cưới">
+                    </div>
+                    <div style="margin-top: 25px; display: flex; gap: 10px; justify-content: flex-end;">
+                        <button type="button" class="admin-btn-primary" style="background: #999;" onclick="closeCategoryModal()">Hủy</button>
+                        <button type="submit" class="admin-btn-primary">Lưu Danh Mục</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Management Modal -->
+    <div id="inventoryModal" class="admin-modal-overlay">
+        <div class="admin-modal" style="width: 500px;">
+            <div class="admin-modal-header">
+                <h3 id="invModalTitle">Quản Lý Tồn Kho</h3>
+                <button class="close-modal" onclick="closeInventoryModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div id="invProductInfo" style="margin-bottom: 20px; font-weight: 600; color: var(--primary-color);"></div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Kích thước (Size)</th>
+                            <th>Số lượng (Stock)</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryList">
+                        <!-- JS Populated -->
+                    </tbody>
+                </table>
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="admin-btn-primary" style="background: #27ae60;" onclick="addNewSizeRow()">
+                        <i class="fa-solid fa-plus"></i> Thêm Size
+                    </button>
+                    <button class="admin-btn-primary" onclick="saveInventoryChanges()">
+                        Lưu Thay Đổi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/controllers/BaseController.js"></script>
+    <script type="module" src="js/controllers/AdminController.js"></script>
+</body>
+</html>

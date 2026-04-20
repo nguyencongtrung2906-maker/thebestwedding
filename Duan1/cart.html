@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng | The Best Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header (Same as other pages) -->
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                    <li><a href="products.html" class="nav-link">Sản Phẩm</a></li>
+                </ul>
+            </nav>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">BEST WEDDING</span>
+                </a>
+            </div>
+            <div class="header-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="login.html" class="icon-link" title="Đăng nhập"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="icon-link" title="Giỏ hàng">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container section-padding" style="padding-top: 80px; min-height: 60vh;">
+        <h1 class="section-title" style="text-align: left; margin-bottom: 25px;">Giỏ Hàng Của Bạn</h1>
+
+        <div class="cart-container">
+            <!-- Left: Cart Items -->
+            <div class="cart-items-wrapper">
+                <table class="cart-table" id="cartTable">
+                    <thead>
+                        <tr>
+                            <th>Sản Phẩm</th>
+                            <th>Giá</th>
+                            <th>Số Lượng</th>
+                            <th>Tổng</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartItemsBody">
+                        <!-- Product 1 -->
+                        <tr>
+                            <td data-label="Sản Phẩm">
+                                <div class="cart-item-info">
+                                    <img src="assets/product1.png" alt="Váy Cưới Silk Minimalist" class="cart-item-img">
+                                    <div class="cart-item-details">
+                                        <h4>Váy Cưới Silk Minimalist</h4>
+                                        <p>Kích cỡ: M</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Giá" class="cart-item-price">15,000,000 ₫</td>
+                            <td data-label="Số Lượng">
+                                <div class="qty-cart-control">
+                                    <button class="qty-cart-btn"><i class="fa-solid fa-minus"></i></button>
+                                    <input type="number" value="1" readonly class="qty-cart-input">
+                                    <button class="qty-cart-btn"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </td>
+                            <td data-label="Tổng" class="cart-item-total">15,000,000 ₫</td>
+                            <td data-label="Xoá">
+                                <button class="remove-item-btn"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                        <!-- Product 2 -->
+                        <tr>
+                            <td data-label="Sản Phẩm">
+                                <div class="cart-item-info">
+                                    <img src="assets/hero_2.png" alt="Vest Nâu Bespoke" class="cart-item-img">
+                                    <div class="cart-item-details">
+                                        <h4>Vest Nâu Bespoke</h4>
+                                        <p>Kích cỡ: L</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Giá" class="cart-item-price">8,500,000 ₫</td>
+                            <td data-label="Số Lượng">
+                                <div class="qty-cart-control">
+                                    <button class="qty-cart-btn"><i class="fa-solid fa-minus"></i></button>
+                                    <input type="number" value="1" readonly class="qty-cart-input">
+                                    <button class="qty-cart-btn"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </td>
+                            <td data-label="Tổng" class="cart-item-total">8,500,000 ₫</td>
+                            <td data-label="Xoá">
+                                <button class="remove-item-btn"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div id="emptyCartMessage" style="display: none; text-align: center; padding: 60px 0;">
+                    <i class="fa-solid fa-cart-shopping" style="font-size: 60px; color: #eee; margin-bottom: 20px;"></i>
+                    <h3>Giỏ hàng của bạn đang trống</h3>
+                    <p style="color: #666; margin-top: 10px;">Hãy tiếp tục khám phá các mẫu thiết kế mới nhất của chúng tôi!</p>
+                    <a href="products.html" class="btn" style="display: inline-block; margin-top: 25px;">Quay Lại Cửa Hàng</a>
+                </div>
+            </div>
+
+            <!-- Right: Order Summary -->
+            <div class="cart-summary-wrapper">
+                <div class="cart-summary-card">
+                    <h3>Tóm Tắt Đơn Hàng</h3>
+                    <div class="summary-row">
+                        <span>Tạm tính:</span>
+                        <span id="subtotal">23,500,000 ₫</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển:</span>
+                        <span>Miễn phí</span>
+                    </div>
+                    <div class="summary-total" style="display: flex; justify-content: space-between; padding-top: 20px; border-top: 2px solid #f0e6da; margin-top: 20px; margin-bottom: 30px;">
+                        <span>Tổng cộng:</span>
+                        <span id="finalTotal">23,500,000 ₫</span>
+                    </div>
+                    <button class="btn checkout-btn" onclick="goToCheckout()">TIẾN HÀNH THANH TOÁN</button>
+                    <a href="products.html" class="continue-shopping">
+                        <i class="fa-solid fa-arrow-left"></i> Tiếp tục mua sắm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Same as index) -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <span class="logo-text">BEST WEDDING</span>
+                <p>Nâng tầm vẻ đẹp của bạn trong ngày trọng đại nhất. Thương hiệu thời trang cưới hàng đầu Việt Nam.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Liên Kết</h3>
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="#">Vest Chú Rể</a></li>
+                    <li><a href="#">Phụ Kiện</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Liên Hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Đường Nam Kỳ Khởi Nghĩa, Quận 1, TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 090 123 4567</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@bestwedding.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Best Wedding. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+</body>
+
+</html>

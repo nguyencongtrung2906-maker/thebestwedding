@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Best Wedding | Trang Phục Cưới Cao Cấp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active">Trang Chủ</a></li>
+                    <li><a href="products.html" class="nav-link">Sản Phẩm</a></li>
+                </ul>
+            </nav>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">BEST WEDDING</span>
+                </a>
+            </div>
+            <div class="header-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="login.html" class="icon-link" title="Đăng nhập"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="icon-link" title="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i><span
+                        class="cart-count">0</span></a>
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Banner Slider -->
+        <section class="hero-slider">
+            <div class="slider-container">
+                <div class="slide active">
+                    <img src="assets/hero_1.png" alt="Thời trang nữ cao cấp">
+                    <div class="slide-content">
+                        <h2 class="reveal">Sản Phẩm Nữ</h2>
+                        <p class="reveal">Tôn vinh vẻ đẹp kiêu sa và lộng lẫy dành riêng cho phái đẹp trong ngày trọng
+                            đại. Từng đường kim mũi chỉ, từng chi tiết đính kết thủ công đều được chúng tôi khắc họa
+                            tinh xảo nhằm mang đến một diện mạo hoàn mỹ, rạng rỡ nhất cho nàng khi sải bước trên lễ
+                            đường hạnh phúc.</p>
+                        <a href="#new-products" onclick="setTimeout(() => filterProducts('nu'), 100)"
+                            class="btn reveal">Xem Ngay</a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/hero_2.png" alt="Thời trang nam lịch lãm">
+                    <div class="slide-content">
+                        <h2 class="reveal">Sản Phẩm Nam</h2>
+                        <p class="reveal">Đẳng cấp và nam tính với những phom dáng chuẩn mực được đo ni đóng giày riêng
+                            biệt. Trang phục lịch lãm không chỉ mang đến sự tự tin tuyệt đối mà còn giúp phái mạnh tỏa
+                            sáng phong độ và làm chủ ánh nhìn trong khoảnh khắc thiêng liêng nhất.</p>
+                        <a href="#new-products" onclick="setTimeout(() => filterProducts('nam'), 100)"
+                            class="btn reveal">Xem Ngay</a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/hero_3.png" alt="Sản phẩm mới nhất">
+                    <div class="slide-content">
+                        <h2 class="reveal">Sản Phẩm Mới Nhất</h2>
+                        <p class="reveal">Đón đầu kỷ nguyên mới của thời trang cưới với bộ sưu tập đặc biệt mang âm
+                            hưởng hiện đại pha lẫn nghệ thuật lãng mạn. Sự lựa chọn hoàn hảo cho cặp đôi mong muốn lưu
+                            giữ trọn vẹn từng khoảnh khắc thanh xuân viên mãn trên hành trình yêu thương.</p>
+                        <a href="#new-products" class="btn reveal">Xem Ngay</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-nav">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+            <button class="slider-btn prev" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-btn next" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        </section>
+
+        <!-- Marketing: Brand Story -->
+        <section class="marketing-section section-padding scroll-reveal">
+            <div class="container marketing-grid">
+                <div class="marketing-text">
+                    <span class="subtitle">Về Thương Hiệu</span>
+                    <h2>Nơi Khởi Đầu Của Những Giấc Mơ</h2>
+                    <p>Tại Best Wedding, chúng tôi tin rằng mỗi chiếc váy cưới, mỗi bộ vest không chỉ là trang phục, mà
+                        là minh chứng cho một câu chuyện tình yêu vĩnh cửu. Với hơn 10 năm kinh nghiệm trong ngành thời
+                        trang cưới, chúng tôi cam kết mang đến sự hoàn mỹ nhất cho khách hàng.</p>
+                    <p>Mỗi thiết kế đều được chăm chút tỉ mỉ từ khâu lựa chọn chất liệu cao cấp đến từng chi tiết thủ
+                        công tinh xảo, nhằm tôn vinh vẻ đẹp tự nhiên và phong cách riêng biệt của bạn.</p>
+                </div>
+                <div class="marketing-image">
+                    <img src="assets/hero_1.png" alt="Thương hiệu cưới">
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Section: New Products -->
+        <section id="new-products" class="products-section section-padding bg-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Sản Phẩm Mới Nhất</h2>
+                    <p>Khám phá phong cách dẫn đầu xu hướng mùa cưới năm nay</p>
+                </div>
+
+                <div class="product-tabs" id="latest-tabs">
+                    <button class="tab-btn active" onclick="renderLatestProducts('all')">Tất Cả</button>
+                    <button class="tab-btn" onclick="renderLatestProducts('nam')">Nam</button>
+                    <button class="tab-btn" onclick="renderLatestProducts('nu')">Nữ</button>
+                    <button class="tab-btn" onclick="renderLatestProducts('couple')">Cặp Đôi</button>
+                </div>
+
+                <div class="products-grid" id="latest-products-grid">
+                    <!-- JS will populate 10 random products from all categories -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketing: Why Us / Services -->
+        <section class="services-section section-padding scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Dịch Vụ Tận Tâm</h2>
+                    <p>Vì sự hài lòng của bạn là niềm hạnh phúc của chúng tôi</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>Thiết Kế Riêng</h3>
+                        <p>Chúng tôi đo may và chỉnh sửa theo form dáng chuẩn của từng khách hàng, đảm bảo sự vừa vặn
+                            tuyệt đối.</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fa-solid fa-gem"></i></div>
+                        <h3>Chất Liệu Cao Cấp</h3>
+                        <p>Tất cả vải và phụ liệu đều được nhập khẩu từ các thủ phủ thời trang lớn trên thế giới.</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fa-solid fa-handshake"></i></div>
+                        <h3>Tư Vấn Chuyên Sâu</h3>
+                        <p>Đội ngũ stylist luôn sẵn sàng hỗ trợ bạn tìm ra phong cách phù hợp nhất với cá tính và không
+                            gian tiệc.</p>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                        <h3>Giao Hàng Toàn Quốc</h3>
+                        <p>Dịch vụ vận chuyển an toàn, nhanh chóng và đảm bảo form dáng trang phục đến tận tay bạn.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketing: Brand Philosophy (Converted from CTA) -->
+        <section class="cta-section section-padding">
+            <div class="container cta-content scroll-reveal">
+                <span class="subtitle" style="color: var(--white); opacity: 0.8;">Triết Lý Thương Hiệu</span>
+                <h2>Sứ Mệnh Tôn Vinh Vẻ Đẹp Hạnh Phúc</h2>
+                <p>Chúng tôi không chỉ bán trang phục, chúng tôi đồng hành cùng bạn trong hành trình tạo nên những kỷ
+                    niệm vô giá. Mỗi đường kim mũi chỉ là sự trân trọng, mỗi thước vải là lời chúc phúc mà Best Wedding
+                    dành tặng cho đôi lứa trong ngày chung đôi.</p>
+                <p style="font-style: italic; opacity: 0.9;">"Sự hoàn hảo không nằm ở chiếc váy, mà nằm ở nụ cười rạng
+                    rỡ của bạn khi mặc nó."</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <span class="logo-text">BEST WEDDING</span>
+                <p>Nâng tầm vẻ đẹp của bạn trong ngày trọng đại nhất. Thương hiệu thời trang cưới hàng đầu Việt Nam.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Liên Kết</h3>
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="#">Vest Chú Rể</a></li>
+                    <li><a href="#">Phụ Kiện</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Liên Hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Đường Nam Kỳ Khởi Nghĩa, Quận 1, TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 090 123 4567</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@bestwedding.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Best Wedding. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

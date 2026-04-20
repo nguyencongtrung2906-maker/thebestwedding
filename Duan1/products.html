@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tất Cả Sản Phẩm | The Best Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header (Same as Index) -->
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                    <li><a href="products.html" class="nav-link active">Sản Phẩm</a></li>
+                </ul>
+            </nav>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">BEST WEDDING</span>
+                </a>
+            </div>
+            <div class="header-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="login.html" class="icon-link" title="Đăng nhập"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="icon-link" title="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i><span
+                        class="cart-count">0</span></a>
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Intro Content (Full Width) -->
+    <section class="products-intro cinematic-banner" style="min-height: 400px;">
+        <div class="banner-content" style="text-align: center;">
+            <h1 class="banner-title" style="font-size: 42px; margin-bottom: 20px;">Trang Phục Cưới Hoàn Mỹ</h1>
+            <p class="banner-description" style="max-width: 800px; margin: 0 auto;">Best Wedding tự hào mang đến những thiết kế váy cưới lộng lẫy và vest chú rể lịch lãm. Mỗi trang phục đều được chăm chút tỉ mỉ từ phom dáng đến chất liệu cao cấp, tôn vinh trọn vẹn nét đẹp thiêng liêng để bạn tự tin tỏa sáng trong ngày hạnh phúc nhất.</p>
+        </div>
+    </section>
+
+    <main class="container section-padding" style="padding-top: 50px;">
+        <div class="products-page-container">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-group" data-type="gender">
+                    <h3>Giới Tính</h3>
+                    <div class="filter-list">
+                        <label class="filter-item">
+                            <input type="checkbox" value="nu"> Nữ
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" value="nam"> Nam
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" value="couple"> Cặp Đôi
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group" data-type="category">
+                    <h3>Danh Mục</h3>
+                    <div class="filter-list">
+                        <label class="filter-item">
+                            <input type="checkbox" value="dress"> Váy Cưới
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" value="suit"> Vest Chú Rể
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" value="aodai"> Áo Dài Cưới
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group" data-type="size">
+                    <h3>Kích Cỡ</h3>
+                    <div class="filter-list">
+                        <label class="filter-item">
+                            <input type="checkbox" value="S"> S
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" value="M"> M
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" value="L"> L
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" value="XL"> XL
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group" data-type="sort">
+                    <h3>Theo Giá</h3>
+                    <div class="filter-list">
+                        <label class="filter-item">
+                            <input type="radio" name="sidebar-sort" value="price-asc"> Giá: Thấp đến Cao
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="sidebar-sort" value="price-desc"> Giá: Cao đến Thấp
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group" data-type="sort">
+                    <h3>Theo Thời Gian</h3>
+                    <div class="filter-list">
+                        <label class="filter-item">
+                            <input type="radio" name="sidebar-sort" value="newest" checked> Mới Nhất
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="sidebar-sort" value="oldest"> Cũ Nhất
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Products Grid -->
+            <div class="products-main" style="flex: 1;">
+                <div class="products-grid">
+                    <!-- Products will be injected by products.js -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <!-- Pagination will be injected by products.js -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <span class="logo-text">BEST WEDDING</span>
+                <p>Nâng tầm vẻ đẹp của bạn trong ngày trọng đại nhất. Thương hiệu thời trang cưới hàng đầu Việt Nam.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Liên Kết</h3>
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="#">Vest Chú Rể</a></li>
+                    <li><a href="#">Phụ Kiện</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Liên Hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Đường Nam Kỳ Khởi Nghĩa, Quận 1, TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 090 123 4567</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@bestwedding.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Best Wedding. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

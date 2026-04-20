@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERD - Best Wedding | Entity Relationship Diagram</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0d0f1a;
+            --bg-card: #1a1d2e;
+            --bg-card-hover: #1f2340;
+            --accent-gold: #d4a04c;
+            --accent-gold-light: #e8c07a;
+            --accent-rose: #c9706a;
+            --accent-blue: #5b8dee;
+            --accent-teal: #4ecdc4;
+            --accent-purple: #a855f7;
+            --text-primary: #eef0f8;
+            --text-secondary: #8b8fa8;
+            --border-color: #252840;
+            --border-accent: #2e3258;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%; left: -20%;
+            width: 60%; height: 80%;
+            background: radial-gradient(ellipse, rgba(212,160,76,0.07) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%; right: -20%;
+            width: 60%; height: 80%;
+            background: radial-gradient(ellipse, rgba(91,141,238,0.07) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ── HEADER ── */
+        .site-header {
+            position: relative; z-index: 10;
+            padding: 28px 48px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(13,15,26,0.85);
+            backdrop-filter: blur(20px);
+        }
+        .header-inner {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; align-items: center;
+            justify-content: space-between; gap: 20px; flex-wrap: wrap;
+        }
+        .logo-area { display: flex; align-items: center; gap: 16px; }
+        .logo-icon {
+            width: 46px; height: 46px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose));
+            border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .logo-text h1 {
+            font-size: 19px; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; letter-spacing: 1px;
+        }
+        .logo-text p { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        .header-badge {
+            background: linear-gradient(135deg, rgba(212,160,76,0.12), rgba(212,160,76,0.04));
+            border: 1px solid rgba(212,160,76,0.25);
+            color: var(--accent-gold-light);
+            padding: 8px 22px; border-radius: 100px;
+            font-size: 13px; font-weight: 500;
+        }
+
+        /* ── LAYOUT ── */
+        .container {
+            max-width: 1400px; margin: 0 auto;
+            padding: 0 48px; position: relative; z-index: 1;
+        }
+
+        .section-label {
+            font-size: 12px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 2.5px;
+            color: var(--accent-gold); margin-bottom: 20px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section-label::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(to right, var(--border-accent), transparent);
+        }
+
+        /* ── ENTITY CARDS ── */
+        .entity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px; margin-bottom: 44px; padding-top: 40px;
+        }
+        .card {
+            position: relative; overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 20px 20px 16px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+        }
+        .card-stripe {
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            border-radius: 16px 16px 0 0;
+        }
+        .card-icon {
+            width: 38px; height: 38px; border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px; margin-bottom: 13px; margin-top: 6px;
+        }
+        .card-name { font-size: 14px; font-weight: 650; margin-bottom: 5px; }
+        .card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+        .card-attrs {
+            margin-top: 13px; padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex; flex-wrap: wrap; gap: 6px;
+        }
+        .tag {
+            font-size: 11px; font-family: 'Fira Code', monospace;
+            padding: 3px 8px; border-radius: 5px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        .tag.pk { background: rgba(212,160,76,0.1); border-color: rgba(212,160,76,0.3); color: var(--accent-gold-light); }
+        .tag.fk { background: rgba(91,141,238,0.1); border-color: rgba(91,141,238,0.3); color: #82b4ff; }
+
+        /* card colors */
+        .c-gold .card-stripe  { background: linear-gradient(to right, #d4a04c, #e8c07a); }
+        .c-gold .card-icon    { background: rgba(212,160,76,0.12); }
+        .c-blue .card-stripe  { background: linear-gradient(to right, #5b8dee, #82b4ff); }
+        .c-blue .card-icon    { background: rgba(91,141,238,0.12); }
+        .c-rose .card-stripe  { background: linear-gradient(to right, #c9706a, #e8a0a0); }
+        .c-rose .card-icon    { background: rgba(201,112,106,0.12); }
+        .c-teal .card-stripe  { background: linear-gradient(to right, #4ecdc4, #90f0eb); }
+        .c-teal .card-icon    { background: rgba(78,205,196,0.12); }
+        .c-purple .card-stripe{ background: linear-gradient(to right, #a855f7, #c084fc); }
+        .c-purple .card-icon  { background: rgba(168,85,247,0.12); }
+        .c-green .card-stripe { background: linear-gradient(to right, #4ade80, #86efac); }
+        .c-green .card-icon   { background: rgba(74,222,128,0.12); }
+
+        /* ── DIAGRAM BOX ── */
+        .diagram-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 36px 40px;
+            margin-bottom: 40px; overflow: auto;
+        }
+        .diagram-header {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px; flex-wrap: wrap; gap: 12px;
+        }
+        .diagram-title { font-size: 17px; font-weight: 600; }
+        .legend { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .mermaid { min-width: 800px; }
+
+        /* ── RELATIONSHIP TABLE ── */
+        .rel-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .rel-table th {
+            background: rgba(212,160,76,0.07);
+            color: var(--accent-gold); font-weight: 600;
+            padding: 13px 18px; text-align: left;
+            border-bottom: 2px solid rgba(212,160,76,0.18);
+            font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .rel-table td {
+            padding: 13px 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary); vertical-align: middle;
+        }
+        .rel-table tr:hover td { background: rgba(255,255,255,0.025); color: var(--text-primary); }
+        .rel-table tr:last-child td { border-bottom: none; }
+        .rel-table code {
+            font-family: 'Fira Code', monospace; font-size: 11.5px;
+            background: rgba(255,255,255,0.05); padding: 2px 7px;
+            border-radius: 4px; color: #82b4ff;
+        }
+        .badge {
+            display: inline-block; padding: 3px 10px;
+            border-radius: 100px; font-size: 11px; font-weight: 600;
+        }
+        .badge.one-n  { background: rgba(78,205,196,0.13); color: var(--accent-teal); }
+        .badge.n-n    { background: rgba(168,85,247,0.13); color: var(--accent-purple); }
+        .badge.one-one{ background: rgba(212,160,76,0.13); color: var(--accent-gold-light); }
+
+        /* ── FOOTER ── */
+        .page-footer {
+            text-align: center; padding: 32px 0 48px;
+            font-size: 12px; color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .site-header { padding: 22px 20px; }
+            .container { padding: 0 20px; }
+            .diagram-box { padding: 20px; }
+        }
+
+        /* ── MOCK DATA ── */
+        .data-header {
+            display: flex; align-items: center; gap: 12px;
+            margin: 40px 0 24px;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px; margin-bottom: 60px;
+        }
+        .data-card {
+            background: #151828;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .data-card:hover { border-color: var(--border-accent); }
+        .data-card-header {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .data-card-title { font-size: 13px; font-weight: 600; color: var(--accent-gold); display: flex; align-items: center; gap: 8px; }
+        .data-card-badge { font-size: 10px; background: rgba(212,160,76,0.1); color: var(--accent-gold-light); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(212,160,76,0.2); }
+        .data-code {
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: #b0b4cf;
+            white-space: pre;
+            background: #0d0f1a;
+            overflow-x: auto;
+        }
+        .data-code .key { color: #82b4ff; }
+        .data-code .val { color: #e8c07a; }
+        .data-code .num { color: #4ecdc4; }
+        .data-code .str { color: #c9706a; }
+        .data-code .comment { color: #5a5f7a; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo-area">
+            <div class="logo-icon">💍</div>
+            <div class="logo-text">
+                <h1>BEST WEDDING</h1>
+                <p>Database Entity Relationship Diagram</p>
+            </div>
+        </div>
+        <div class="header-badge">📊 ERD — Phiên Bản Hệ Thống v1.0</div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ═══ ENTITY CARDS ═══ -->
+    <div class="entity-grid">
+        <div class="section-label" style="grid-column: 1/-1; padding-top: 0; margin-bottom: 0;">
+            Các Thực Thể Trong Hệ Thống &nbsp;(6 Entities)
+        </div>
+
+        <div class="card c-gold">
+            <div class="card-stripe"></div>
+            <div class="card-icon">👤</div>
+            <div class="card-name">Users — Người Dùng</div>
+            <div class="card-desc">Tài khoản khách hàng và quản trị viên</div>
+            <div class="card-attrs">
+                <span class="tag pk">🔑 user_id</span>
+                <span class="tag">name</span>
+                <span class="tag">email</span>
+                <span class="tag">password</span>
+                <span class="tag">phone</span>
+                <span class="tag">address</span>
+                <span class="tag">dob</span>
+                <span class="tag">role</span>
+                <span class="tag">created_at</span>
+            </div>
+        </div>
+
+        <div class="card c-blue">
+            <div class="card-stripe"></div>
+            <div class="card-icon">📦</div>
+            <div class="card-name">Products — Sản Phẩm</div>
+            <div class="card-desc">Trang phục cưới: váy, vest, áo dài, cặp đôi</div>
+            <div class="card-attrs">
+                <span class="tag pk">🔑 product_id</span>
+                <span class="tag fk">🔗 category_id</span>
+                <span class="tag">name</span>
+                <span class="tag">price</span>
+                <span class="tag">img</span>
+                <span class="tag">gender</span>
+                <span class="tag">description</span>
+                <span class="tag">date_added</span>
+            </div>
+        </div>
+
+        <div class="card c-rose">
+            <div class="card-stripe"></div>
+            <div class="card-icon">🏷️</div>
+            <div class="card-name">Categories — Danh Mục</div>
+            <div class="card-desc">Phân loại: Váy Cưới, Vest Nam, Áo Dài, Cặp Đôi</div>
+            <div class="card-attrs">
+                <span class="tag pk">🔑 category_id</span>
+                <span class="tag">name</span>
+                <span class="tag">slug</span>
+                <span class="tag">product_count</span>
+                <span class="tag">status</span>
+            </div>
+        </div>
+
+        <div class="card c-teal">
+            <div class="card-stripe"></div>
+            <div class="card-icon">📏</div>
+            <div class="card-name">Inventory — Tồn Kho</div>
+            <div class="card-desc">Số lượng còn lại theo từng kích cỡ (S, M, L, XL…)</div>
+            <div class="card-attrs">
+                <span class="tag pk">🔑 inventory_id</span>
+                <span class="tag fk">🔗 product_id</span>
+                <span class="tag">size</span>
+                <span class="tag">stock</span>
+                <span class="tag">updated_at</span>
+            </div>
+        </div>
+
+        <div class="card c-purple">
+            <div class="card-stripe"></div>
+            <div class="card-icon">🛍️</div>
+            <div class="card-name">Orders — Đơn Hàng</div>
+            <div class="card-desc">Thông tin đơn đặt hàng, trạng thái, thanh toán</div>
+            <div class="card-attrs">
+                <span class="tag pk">🔑 order_id</span>
+                <span class="tag fk">🔗 user_id</span>
+                <span class="tag">order_code</span>
+                <span class="tag">total_amount</span>
+                <span class="tag">status</span>
+                <span class="tag">payment_method</span>
+                <span class="tag">shipping_name</span>
+                <span class="tag">shipping_phone</span>
+                <span class="tag">shipping_address</span>
+                <span class="tag">created_at</span>
+            </div>
+        </div>
+
+        <div class="card c-green">
+            <div class="card-stripe"></div>
+            <div class="card-icon">📋</div>
+            <div class="card-name">Order_Items — Chi Tiết Đơn</div>
+            <div class="card-desc">Sản phẩm cụ thể trong mỗi đơn hàng (bảng trung gian)</div>
+            <div class="card-attrs">
+                <span class="tag pk">🔑 item_id</span>
+                <span class="tag fk">🔗 order_id</span>
+                <span class="tag fk">🔗 product_id</span>
+                <span class="tag">size</span>
+                <span class="tag">quantity</span>
+                <span class="tag">unit_price</span>
+                <span class="tag">subtotal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ MERMAID DIAGRAM ═══ -->
+    <div class="section-label">Sơ Đồ ERD Quan Hệ Thực Thể</div>
+    <div class="diagram-box">
+        <div class="diagram-header">
+            <div class="diagram-title">Best Wedding — Entity Relationship Diagram</div>
+            <div class="legend">
+                <div class="legend-item"><div class="dot" style="background:#d4a04c"></div>PK — Khóa chính</div>
+                <div class="legend-item"><div class="dot" style="background:#5b8dee"></div>FK — Khóa ngoại</div>
+                <div class="legend-item"><div class="dot" style="background:#4ecdc4"></div>||--o{ Một–Nhiều</div>
+                <div class="legend-item"><div class="dot" style="background:#a855f7"></div>||--|{ Một–Nhiều (bắt buộc)</div>
+            </div>
+        </div>
+
+        <div class="mermaid">
+erDiagram
+    USERS {
+        int user_id PK
+        string name
+        string email
+        string password
+        string phone
+        string address
+        date dob
+        string role
+        datetime created_at
+    }
+
+    CATEGORIES {
+        int category_id PK
+        string name
+        string slug
+        int product_count
+        string status
+    }
+
+    PRODUCTS {
+        int product_id PK
+        int category_id FK
+        string name
+        decimal price
+        string img
+        string gender
+        text description
+        date date_added
+    }
+
+    INVENTORY {
+        int inventory_id PK
+        int product_id FK
+        string size
+        int stock
+        datetime updated_at
+    }
+
+    ORDERS {
+        int order_id PK
+        int user_id FK
+        string order_code
+        decimal total_amount
+        string status
+        string payment_method
+        string shipping_name
+        string shipping_phone
+        string shipping_address
+        datetime created_at
+    }
+
+    ORDER_ITEMS {
+        int item_id PK
+        int order_id FK
+        int product_id FK
+        string size
+        int quantity
+        decimal unit_price
+        decimal subtotal
+    }
+
+    USERS         ||--o{  ORDERS      : "dat hang (1:N)"
+    ORDERS        ||--|{  ORDER_ITEMS : "chua (1:N)"
+    PRODUCTS      ||--|{  ORDER_ITEMS : "duoc dat (1:N)"
+    CATEGORIES    ||--o{  PRODUCTS    : "phan loai (1:N)"
+    PRODUCTS      ||--|{  INVENTORY   : "co ton kho (1:N)"
+        </div>
+    </div>
+
+    <!-- ═══ RELATIONSHIP TABLE ═══ -->
+    <div class="section-label">Mô Tả Chi Tiết Các Quan Hệ</div>
+    <div class="diagram-box">
+        <table class="rel-table">
+            <thead>
+                <tr>
+                    <th>Thực Thể A</th>
+                    <th>Loại Quan Hệ</th>
+                    <th>Thực Thể B</th>
+                    <th>Khóa Liên Kết</th>
+                    <th>Diễn Giải</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong style="color:var(--accent-gold-light)">USERS</strong></td>
+                    <td><span class="badge one-n">1 → N</span></td>
+                    <td><strong style="color:#c084fc">ORDERS</strong></td>
+                    <td><code>users.user_id → orders.user_id</code></td>
+                    <td>Một khách hàng có thể đặt <em>nhiều đơn hàng</em>. Mỗi đơn hàng chỉ thuộc một khách hàng.</td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#c084fc">ORDERS</strong></td>
+                    <td><span class="badge one-n">1 → N</span></td>
+                    <td><strong style="color:#86efac">ORDER_ITEMS</strong></td>
+                    <td><code>orders.order_id → order_items.order_id</code></td>
+                    <td>Một đơn hàng chứa <em>nhiều dòng sản phẩm</em>. Mỗi order_item thuộc về một đơn hàng.</td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#82b4ff">PRODUCTS</strong></td>
+                    <td><span class="badge one-n">1 → N</span></td>
+                    <td><strong style="color:#86efac">ORDER_ITEMS</strong></td>
+                    <td><code>products.product_id → order_items.product_id</code></td>
+                    <td>Một sản phẩm có thể xuất hiện trong <em>nhiều đơn hàng</em>. ORDER_ITEMS lưu giá tại thời điểm mua.</td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#e8a0a0">CATEGORIES</strong></td>
+                    <td><span class="badge one-n">1 → N</span></td>
+                    <td><strong style="color:#82b4ff">PRODUCTS</strong></td>
+                    <td><code>categories.category_id → products.category_id</code></td>
+                    <td>Một danh mục (Váy Cưới, Vest Nam…) chứa <em>nhiều sản phẩm</em>. Mỗi sản phẩm thuộc một danh mục.</td>
+                </tr>
+                <tr>
+                    <td><strong style="color:#82b4ff">PRODUCTS</strong></td>
+                    <td><span class="badge one-n">1 → N</span></td>
+                    <td><strong style="color:#90f0eb">INVENTORY</strong></td>
+                    <td><code>products.product_id → inventory.product_id</code></td>
+                    <td>Một sản phẩm có <em>nhiều bản ghi tồn kho</em> — mỗi bản ghi ứng với một kích cỡ (S, M, L, XL…).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ═══ MOCK DATA (VIRTUAL ARRAYS) ═══ -->
+    <div class="section-label">Dữ Liệu Mẫu (Virtual Arrays — Mock Data)</div>
+    
+    <div class="data-grid">
+        <!-- Users Data -->
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title"><span>👤</span> const <span style="color:#82b4ff">users</span> = [</div>
+                <div class="data-card-badge">Array(2)</div>
+            </div>
+            <div class="data-code">  {
+    <span class="key">"user_id"</span>: <span class="num">1</span>,
+    <span class="key">"name"</span>: <span class="str">"Nguyễn Văn A"</span>,
+    <span class="key">"email"</span>: <span class="str">"vana@gmail.com"</span>,
+    <span class="key">"password"</span>: <span class="str">"********"</span>,
+    <span class="key">"phone"</span>: <span class="str">"0909123456"</span>,
+    <span class="key">"address"</span>: <span class="str">"72 Lê Lợi, Q.1, HCM"</span>,
+    <span class="key">"dob"</span>: <span class="str">"1995-10-15"</span>,
+    <span class="key">"role"</span>: <span class="str">"customer"</span>,
+    <span class="key">"created_at"</span>: <span class="str">"2024-03-20 09:15:00"</span>
+  },
+  {
+    <span class="key">"user_id"</span>: <span class="num">101</span>,
+    <span class="key">"name"</span>: <span class="str">"Admin Best Wedding"</span>,
+    <span class="key">"role"</span>: <span class="str">"admin"</span>,
+    <span class="key">"email"</span>: <span class="str">"admin@bestwedding.vn"</span>
+  }
+];</div>
+        </div>
+
+        <!-- Categories Data -->
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title"><span>🏷️</span> const <span style="color:#e8a0a0">categories</span> = [</div>
+                <div class="data-card-badge">Array(4)</div>
+            </div>
+            <div class="data-code">  { 
+    <span class="key">"category_id"</span>: <span class="num">1</span>, 
+    <span class="key">"name"</span>: <span class="str">"Váy Cưới"</span>, 
+    <span class="key">"slug"</span>: <span class="str">"vay-cuoi"</span>,
+    <span class="key">"product_count"</span>: <span class="num">45</span>,
+    <span class="key">"status"</span>: <span class="str">"active"</span>
+  },
+  { <span class="key">"category_id"</span>: <span class="num">2</span>, <span class="key">"name"</span>: <span class="str">"Vest Nam"</span>, <span class="key">"slug"</span>: <span class="str">"vest-nam"</span>, <span class="key">"status"</span>: <span class="str">"active"</span> }
+];</div>
+        </div>
+
+        <!-- Products Data -->
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title"><span>📦</span> const <span style="color:#5b8dee">products</span> = [</div>
+                <div class="data-card-badge">Array(2)</div>
+            </div>
+            <div class="data-code">  {
+    <span class="key">"product_id"</span>: <span class="num">10</span>,
+    <span class="key">"category_id"</span>: <span class="num">1</span>,
+    <span class="key">"name"</span>: <span class="str">"Váy Cưới Luxury Ren Nổi"</span>,
+    <span class="key">"price"</span>: <span class="num">15000000</span>,
+    <span class="key">"img"</span>: <span class="str">"wedding-dress-01.jpg"</span>,
+    <span class="key">"gender"</span>: <span class="str">"female"</span>,
+    <span class="key">"description"</span>: <span class="str">"Váy cưới phong cách Pháp..."</span>,
+    <span class="key">"date_added"</span>: <span class="str">"2024-01-10"</span>
+  },
+  {
+    <span class="key">"product_id"</span>: <span class="num">21</span>,
+    <span class="key">"category_id"</span>: <span class="num">2</span>,
+    <span class="key">"name"</span>: <span class="str">"Bộ Vest Slim-fit Midnight"</span>,
+    <span class="key">"price"</span>: <span class="num">4500000</span>,
+    <span class="key">"gender"</span>: <span class="str">"male"</span>
+  }
+];</div>
+        </div>
+
+        <!-- Inventory Data -->
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title"><span>📏</span> const <span style="color:#4ecdc4">inventory</span> = [</div>
+                <div class="data-card-badge">Array(3)</div>
+            </div>
+            <div class="data-code">  { 
+    <span class="key">"inventory_id"</span>: <span class="num">1</span>,
+    <span class="key">"product_id"</span>: <span class="num">10</span>, 
+    <span class="key">"size"</span>: <span class="str">"S"</span>, 
+    <span class="key">"stock"</span>: <span class="num">5</span>,
+    <span class="key">"updated_at"</span>: <span class="str">"2024-03-25 14:00"</span>
+  },
+  { <span class="key">"inventory_id"</span>: <span class="num">2</span>, <span class="key">"product_id"</span>: <span class="num">10</span>, <span class="key">"size"</span>: <span class="str">"M"</span>, <span class="key">"stock"</span>: <span class="num">12</span> }
+];</div>
+        </div>
+
+        <!-- Orders Data -->
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title"><span>🛍️</span> const <span style="color:#a855f7">orders</span> = [</div>
+                <div class="data-card-badge">Array(1)</div>
+            </div>
+            <div class="data-code">  {
+    <span class="key">"order_id"</span>: <span class="num">5001</span>,
+    <span class="key">"user_id"</span>: <span class="num">1</span>,
+    <span class="key">"order_code"</span>: <span class="str">"BW-88910"</span>,
+    <span class="key">"total_amount"</span>: <span class="num">19500000</span>,
+    <span class="key">"status"</span>: <span class="str">"pending"</span>,
+    <span class="key">"payment_method"</span>: <span class="str">"COD"</span>,
+    <span class="key">"shipping_name"</span>: <span class="str">"Nguyễn Văn A"</span>,
+    <span class="key">"shipping_phone"</span>: <span class="str">"0909123456"</span>,
+    <span class="key">"shipping_address"</span>: <span class="str">"72 Lê Lợi, Q.1, HCM"</span>,
+    <span class="key">"created_at"</span>: <span class="str">"2024-03-30 10:30"</span>
+  }
+];</div>
+        </div>
+
+        <!-- Items Data -->
+        <div class="data-card">
+            <div class="data-card-header">
+                <div class="data-card-title"><span>📋</span> const <span style="color:#4ade80">order_items</span> = [</div>
+                <div class="data-card-badge">Array(2)</div>
+            </div>
+            <div class="data-code">  {
+    <span class="key">"item_id"</span>: <span class="num">1</span>,
+    <span class="key">"order_id"</span>: <span class="num">5001</span>,
+    <span class="key">"product_id"</span>: <span class="num">10</span>,
+    <span class="key">"size"</span>: <span class="str">"S"</span>,
+    <span class="key">"quantity"</span>: <span class="num">1</span>,
+    <span class="key">"unit_price"</span>: <span class="num">15000000</span>,
+    <span class="key">"subtotal"</span>: <span class="num">15000000</span>
+  }
+];</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="page-footer">
+    💍 Best Wedding E-Commerce — ERD thiết kế bởi hệ thống · Dữ liệu dựa trên codebase thực tế
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'dark',
+        themeVariables: {
+            primaryColor: '#1a1d2e',
+            primaryTextColor: '#eef0f8',
+            primaryBorderColor: '#2e3258',
+            lineColor: '#d4a04c',
+            secondaryColor: '#131625',
+            tertiaryColor: '#1a1d2e',
+            background: '#0d0f1a',
+            mainBkg: '#1a1d2e',
+            clusterBkg: '#131625',
+            titleColor: '#d4a04c',
+            edgeLabelBackground: '#1a1d2e',
+            attributeBackgroundColorEven: '#131625',
+            attributeBackgroundColorOdd: '#1a1d2e',
+            fontSize: '13px',
+        },
+        er: {
+            diagramPadding: 32,
+            layoutDirection: 'TB',
+            minEntityWidth: 100,
+            minEntityHeight: 75,
+            entityPadding: 15,
+            useMaxWidth: true,
+        }
+    });
+</script>
+</body>
+</html>

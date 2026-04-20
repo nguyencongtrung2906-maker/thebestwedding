@@ -1,0 +1,148 @@
+Phân quyền:
+User:
++ xem sản phẩm (bao gồm)
++ lựa chọn biến thể: size, màu sắc
++ thêm giỏ hàng
++ đăng ký
++ đăng nhập (đăng nhập mới bỏ giỏ hàng thanh toán)/đăng xuất
++ tìm kiếm sản phẩm theo giá, theo tên, theo danh mục, giới tính
++ thanh toán: COD & Banking
++ thay đổi thông tin cá nhân: địa chỉ nhận hàng, mật khẩu (có xác nhận lại mật khẩu mới và phải nhập mật khẩu cũ)
++ thông tin cá nhân cố định: họ tên, sđt, email
++ theo dõi đơn hàng
++ xem lịch sử đặt hàng
++ cập nhật giỏ hàng (chỉnh sửa số lượng sản phẩm, xóa sản phẩm)
++ hủy đơn hàng (được hủy khi shop chưa xác nhận)
+
+Admin:
++ thêm sửa xóa sản phẩm (xem được số lượng tồn theo từng biến thể)
++ thêm sửa xóa danh mục (không được xóa danh mục khi danh mục đó có sản phẩm)
++ xem được doanh thu
++ quản lý khách hàng (xem thông tin khách hàng)
++ theo dõi đơn hàng (giao thành công, chờ giao, giao thất bại: nếu thất bại thì admin sẽ là người cập nhật đã hoàn tiền hay chưa)
++ xác nhận các đơn hàng (cập nhật trạng thái thanh toán: COD, Banking)
+
+
+
+=======================================================
+PHÂN TÍCH ERD
+=======================================================
+
+[1] user
+─────────────────────
++ id              (PK)
++ name
++ email           (UNIQUE)
++ password
++ phone
++ address
++ role            (enum: 'user' | 'admin')
+
+──────────────────────────────────────────────────────
+
+[2] category
+─────────────────────
++ id              (PK)
++ name            (UNIQUE)
+
+──────────────────────────────────────────────────────
+
+[3] products
+─────────────────────
++ id              (PK)
++ category_id     (FK → category.id)
++ name
++ description
++ base_price      (giá hiển thị gốc, biến thể có thể ghi đè)
++ image
++ gender          (enum: 'nam' | 'nữ' )
+
+  ⚠ Bỏ stock ở đây → tồn kho tính theo từng biến thể (variants.stock)
+
+──────────────────────────────────────────────────────
+
+[4] variants
+─────────────────────
++ id              (PK)
++ product_id      (FK → products.id)
++ size            (vd: S, M, L, XL, ...)
++ color           (vd: Trắng, Đỏ, Hồng, ...)
++ stock           (tồn kho theo biến thể này)
++ price           (giá thực tế của biến thể, có thể khác base_price)
+
+──────────────────────────────────────────────────────
+
+[5] cart_items
+─────────────────────
++ id              (PK)
++ user_id         (FK → user.id)
++ variant_id      (FK → variants.id)
++ quantity
+
+  ℹ Lưu giỏ hàng server-side → giữ giỏ hàng khi user đăng nhập lại
+
+──────────────────────────────────────────────────────
+
+[6] order
+─────────────────────
++ id              (PK)
++ user_id         (FK → user.id)
++ shipping_name
++ shipping_phone
++ shipping_address
++ order_note
++ total_price
++ status          (enum: 'pending' | 'confirmed' | 'shipping' | 'delivered' | 'failed' | 'cancelled')
++ payment_method  (enum: 'COD' | 'Banking')
++ payment_status  (enum: 'pending' | 'paid' | 'failed')
++ refund_status   (enum: 'none' | 'pending' | 'refunded') ← dùng khi giao thất bại
++ created_at
++ updated_at
+
+  ℹ COD/Banking KHÔNG cần thêm bảng riêng.
+    Chỉ cần payment_method + payment_status là đủ.
+    Nếu Banking muốn lưu mã giao dịch → thêm bank_transaction_code (optional).
+
+──────────────────────────────────────────────────────
+
+[7] order_items
+─────────────────────
++ id              (PK)
++ order_id        (FK → order.id)
++ variant_id      (FK → variants.id)
++ product_id      (FK → products.id)  ← lưu để tra cứu nhanh, tránh mất dữ liệu lịch sử
++ quantity
++ price           (giá tại thời điểm đặt hàng)
++ total_price     (quantity × price)
+
+=======================================================
+QUAN HỆ GIỮA CÁC BẢNG
+=======================================================
+
+user         1 ──< cart_items    (1 user có nhiều cart_items)
+variants     1 ──< cart_items    (1 variant có thể ở nhiều giỏ hàng)
+
+user         1 ──< order         (1 user có nhiều đơn hàng)
+order        1 ──< order_items   (1 đơn hàng có nhiều sản phẩm)
+variants     1 ──< order_items   (1 variant có thể trong nhiều đơn)
+products     1 ──< order_items   (để tra cứu nhanh thông tin sản phẩm)
+
+category     1 ──< products      (1 danh mục có nhiều sản phẩm)
+products     1 ──< variants      (1 sản phẩm có nhiều biến thể)
+
+=======================================================
+HỎI ĐÁP: CÓ CẦN THÊM BẢNG CHO COD / BANKING KHÔNG?
+=======================================================
+
+→ KHÔNG cần thêm bảng riêng.
+
+  - COD:     Giao hàng xong thì thu tiền mặt
+             → payment_status chuyển 'paid' khi admin xác nhận
+             → Nếu giao thất bại → refund_status = 'none' (không cần hoàn)
+
+  - Banking: Khách chuyển khoản trước
+             → payment_status chuyển 'paid' khi admin xác nhận đã nhận tiền
+             → Nếu giao thất bại → refund_status = 'pending' → admin hoàn tiền → 'refunded'
+
+  - Tùy chọn: Nếu muốn lưu mã giao dịch ngân hàng → thêm 1 field vào bảng order:
+              + bank_transaction_code  (nullable, chỉ dùng khi Banking)

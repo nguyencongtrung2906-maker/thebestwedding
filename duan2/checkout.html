@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán | Best Wedding - Tinh Hoa Mùa Cưới</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                    <li><a href="products.html" class="nav-link">Sản Phẩm</a></li>
+                </ul>
+            </nav>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">BEST WEDDING</span>
+                </a>
+            </div>
+            <div class="header-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="login.html" class="icon-link" id="userIconLink" title="Đăng nhập"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="icon-link" title="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i><span
+                        class="cart-count">0</span></a>
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-section">
+        <div class="container checkout-grid">
+            <!-- Left: Checkout Forms -->
+            <div class="checkout-forms">
+                <div class="checkout-box">
+                    <h2>Thông tin giao hàng</h2>
+                    <form id="checkoutForm" class="auth-form">
+                        <div class="info-grid">
+                            <div class="form-group">
+                                <label for="checkoutName">Họ và tên</label>
+                                <input type="text" id="checkoutName" placeholder="Nhập họ và tên người nhận" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkoutPhone">Số điện thoại</label>
+                                <input type="tel" id="checkoutPhone" placeholder="Nhập số điện thoại liên hệ" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="checkoutEmail">Email</label>
+                                <input type="email" id="checkoutEmail" placeholder="Nhập email nhận thông tin đơn hàng" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="checkoutAddress">Địa chỉ nhận hàng</label>
+                                <input type="text" id="checkoutAddress" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="checkoutNote">Ghi chú đơn hàng (Tùy chọn)</label>
+                                <input type="text" id="checkoutNote" placeholder="Ví dụ: Giao vào giờ hành chính, gọi trước khi đến...">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-box">
+                    <h2>Phương thức thanh toán</h2>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <div class="payment-info">
+                                <span>Thanh toán khi nhận hàng (COD)</span>
+                                <p>Bạn sẽ thanh toán bằng tiền mặt khi đơn hàng được giao tới.</p>
+                            </div>
+                            <i class="fa-solid fa-money-bill-wave" style="color: #27ae60;"></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Order Summary -->
+            <aside class="sticky-summary">
+                <h2>Đơn hàng của bạn</h2>
+                <div id="summaryItems" class="summary-items">
+                    <!-- JS will populate -->
+                </div>
+                <div class="summary-totals">
+                    <div class="summary-line">
+                        <span>Tạm tính</span>
+                        <span id="summarySubtotal">0 ₫</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Phí vận chuyển</span>
+                        <span>Miễn phí</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Tổng cộng</span>
+                        <span id="summaryTotal">0 ₫</span>
+                    </div>
+                </div>
+                <button type="button" class="btn auth-btn checkout-btn-final">ĐẶT HÀNG NGAY</button>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="orderSuccess" class="order-success-overlay">
+        <div class="order-success-card">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Đặt Hàng Thành Công!</h3>
+            <p>Cảm ơn bạn đã tin tưởng chọn Best Wedding cho ngày trọng đại của mình.</p>
+            <p style="margin: 15px 0 25px; color: var(--text-muted); font-size: 14px;">Mã đơn hàng của bạn là: <strong id="orderID">#BW-12345</strong>. Chúng tôi sẽ sớm liên hệ để xác nhận.</p>
+            <button class="btn auth-btn" onclick="window.location.href='index.html'">Quay lại Trang Chủ</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <span class="logo-text">BEST WEDDING</span>
+                <p>Khám phá phong cách dẫn đầu xu hướng mùa cưới năm nay với những thiết kế tinh tế và độc bản.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Liên Kết Nhanh</h3>
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="#">Bộ Sưu Tập</a></li>
+                    <li><a href="#">Dịch Vụ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Liên Hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Đường Nam Kỳ Khởi Nghĩa, Quận 1, TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 0900 123 456</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@bestwedding.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Best Wedding. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/controllers/BaseController.js"></script>
+    <script type="module" src="js/controllers/CheckoutController.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập | The Best Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                    <li><a href="products.html" class="nav-link">Sản Phẩm</a></li>
+                </ul>
+            </nav>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">BEST WEDDING</span>
+                </a>
+            </div>
+            <div class="header-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="login.html" class="icon-link active" title="Đăng nhập"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="icon-link" title="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i><span
+                        class="cart-count">0</span></a>
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Chào Mừng Trở Lại</h1>
+                    <p>Khám phá không gian tinh hoa và hành trình hạnh phúc của bạn</p>
+                </div>
+
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email hoặc Tên đăng nhập</label>
+                        <input type="text" id="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn auth-btn">ĐĂNG NHẬP</button>
+
+                    <div class="auth-footer">
+                        Bạn chưa có tài khoản? <a href="register.html">Đăng ký ngay</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <span class="logo-text">BEST WEDDING</span>
+                <p>Nâng tầm vẻ đẹp của bạn trong ngày trọng đại nhất. Thương hiệu thời trang cưới hàng đầu Việt Nam.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Liên Kết</h3>
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="#">Vest Chú Rể</a></li>
+                    <li><a href="#">Phụ Kiện</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Liên Hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Đường Nam Kỳ Khởi Nghĩa, Quận 1, TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 090 123 4567</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@bestwedding.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Best Wedding. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/controllers/BaseController.js"></script>
+    <script type="module" src="js/controllers/AuthController.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm | The Best Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                    <li><a href="products.html" class="nav-link">Sản Phẩm</a></li>
+                </ul>
+            </nav>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">BEST WEDDING</span>
+                </a>
+            </div>
+            <div class="header-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="login.html" class="icon-link" title="Đăng nhập"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="icon-link" title="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i><span
+                        class="cart-count">0</span></a>
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container section-padding" style="padding-top: 100px;">
+        <div class="product-detail-container">
+            <!-- Left: Gallery -->
+            <div class="product-gallery">
+                <div class="main-image-wrapper">
+                    <img id="mainImage" src="" alt="Sản phẩm chính" class="main-image">
+                </div>
+                <div class="thumbnail-list" id="thumbnailList">
+                    <!-- Javascript will populate thumbnails -->
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="product-info-pane">
+                <nav class="breadcrumb">
+                    <a href="index.html">Trang Chủ</a> / 
+                    <a href="products.html">Sản Phẩm</a> / 
+                    <span id="breadcrumbCategory">...</span>
+                </nav>
+
+                <h1 id="productName" class="product-title">Đang Tải...</h1>
+                <p id="productPrice" class="product-price-large">0 ₫</p>
+                
+                <div class="product-meta">
+                    <span id="productGender" class="badge-item primary"></span>
+                    <span id="productCategory" class="badge-item secondary"></span>
+                </div>
+
+                <div class="product-description">
+                    <p>Mỗi thiết kế tại Best Wedding đều được chăm chút tỉ mỉ từ khâu lựa chọn chất liệu cao cấp đến từng chi tiết thủ công tinh xảo, nhằm tôn vinh vẻ đẹp tự nhiên và phong cách riêng biệt của bạn.</p>
+                </div>
+
+                <div class="product-options">
+                    <h3>Kích Cỡ: <span id="selectedSizeLabel" style="font-weight: 400; color: #666; font-size: 15px;">Vui lòng chọn kích cỡ</span></h3>
+                    <div id="sizeSelector" class="size-selector">
+                        <!-- JS generated sizes -->
+                    </div>
+                </div>
+
+                    <div class="product-actions" style="display: flex; gap: 20px; align-items: center;">
+                        <div class="qty-control">
+                            <button class="qty-btn"><i class="fa-solid fa-minus"></i></button>
+                            <input type="number" id="productQty" value="1" min="1" max="10" readonly>
+                            <button class="qty-btn"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <button class="btn add-to-cart-large">
+                            <i class="fa-solid fa-cart-plus"></i> Thêm Vào Giỏ Hàng
+                        </button>
+                    </div>
+                    <div id="stockInfo" style="margin-top: 10px; font-size: 14px; color: #d9534f;"></div>
+
+            </div>
+        </div>
+
+        <!-- Product Details Bottom (Full Width) -->
+        <div class="product-bottom-info" style="margin-top: 40px; margin-bottom: 60px;">
+            <div class="product-accordion" style="border-top: none;">
+                <div class="acc-item" style="border-top: 1px solid #eee;">
+                    <h4 class="acc-header" onclick="toggleAcc(this)" style="font-size: 18px; padding: 25px 0;">Bảng Kích Cỡ Chi Tiết <i class="fa-solid fa-chevron-down"></i></h4>
+                    <div class="acc-body">
+                        <div style="overflow-x: auto;">
+                            <table class="size-table" style="width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 20px; font-size: 15px;">
+                                <thead>
+                                    <tr style="background: #fdfbf8; text-align: left;">
+                                        <th style="padding: 15px; border: 1px solid #eee; color: var(--primary-color);">Size</th>
+                                        <th style="padding: 15px; border: 1px solid #eee; color: var(--primary-color);">Chiều Cao (cm)</th>
+                                        <th style="padding: 15px; border: 1px solid #eee; color: var(--primary-color);">Cân Nặng (kg)</th>
+                                        <th style="padding: 15px; border: 1px solid #eee; color: var(--primary-color);">Vòng Ngực (cm)</th>
+                                        <th style="padding: 15px; border: 1px solid #eee; color: var(--primary-color);">Vòng Eo (cm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="transition: background 0.3s;" onmouseover="this.style.background='#fdfbf8'" onmouseout="this.style.background='transparent'">
+                                        <td style="padding: 15px; border: 1px solid #eee;"><strong>S</strong></td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">150 - 158</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">42 - 48</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">78 - 82</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">60 - 64</td>
+                                    </tr>
+                                    <tr style="transition: background 0.3s;" onmouseover="this.style.background='#fdfbf8'" onmouseout="this.style.background='transparent'">
+                                        <td style="padding: 15px; border: 1px solid #eee;"><strong>M</strong></td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">158 - 165</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">49 - 55</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">83 - 87</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">65 - 69</td>
+                                    </tr>
+                                    <tr style="transition: background 0.3s;" onmouseover="this.style.background='#fdfbf8'" onmouseout="this.style.background='transparent'">
+                                        <td style="padding: 15px; border: 1px solid #eee;"><strong>L</strong></td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">165 - 170</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">56 - 62</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">88 - 92</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">70 - 74</td>
+                                    </tr>
+                                    <tr style="transition: background 0.3s;" onmouseover="this.style.background='#fdfbf8'" onmouseout="this.style.background='transparent'">
+                                        <td style="padding: 15px; border: 1px solid #eee;"><strong>XL</strong></td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">> 170</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">> 62</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">93 - 98</td>
+                                        <td style="padding: 15px; border: 1px solid #eee;">75 - 80</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p style="font-style: italic; color: #777; font-size: 14px; margin-bottom: 20px;">* Lưu ý: Thông số trên có thể dao động 1-2cm tuỳ thuộc vào chất liệu và đặc tính của từng bộ sưu tập thực tế.</p>
+                    </div>
+                </div>
+                <div class="acc-item">
+                    <h4 class="acc-header" onclick="toggleAcc(this)" style="font-size: 18px; padding: 25px 0;">Hướng Dẫn Chăm Sóc & Bảo Quản <i class="fa-solid fa-chevron-down"></i></h4>
+                    <div class="acc-body">
+                        <ul style="padding-left: 20px; line-height: 2; margin-top: 10px; margin-bottom: 20px; font-size: 15px;">
+                            <li><strong>Giặt:</strong> Phải giặt khô (dry-clean), tuyệt đối không giặt nước hoặc dùng hoá chất tẩy rửa mạnh.</li>
+                            <li><strong>Bàn ủi:</strong> Sử dụng bàn ủi hơi nước đứng nhiệt độ thấp. Tuyệt đối không để mặt bàn ủi chạm trực tiếp lên ren, lưới hoặc hạt đính kết pha lê.</li>
+                            <li><strong>Bảo quản:</strong> Sử dụng móc treo chuyên dụng có bọc mút lót ngực để chống mất phom. Không treo phơi ở nơi có ánh nắng gắt nhiệt độ cao.</li>
+                            <li><strong>Lưu niệm:</strong> Nhằm bảo tồn sản phẩm không sử dụng trong thời gian dài (trên 1 tháng), nên bọc trang phục trong túi hút chân không hoặc hộp bảo quản có lót lớp giấy không axit (acid-free paper) để tránh ẩm và ố vàng vải lụa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="related-products-section" style="margin-top: 80px;">
+            <div class="section-header">
+                <h2>Sản Phẩm Tương Tự</h2>
+            </div>
+            <div class="related-grid" id="relatedProductsGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;">
+                <!-- JS will populate strictly 4 random products based on gender -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <span class="logo-text">BEST WEDDING</span>
+                <p>Nâng tầm vẻ đẹp của bạn trong ngày trọng đại nhất. Thương hiệu thời trang cưới hàng đầu Việt Nam.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Liên Kết</h3>
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="#">Vest Chú Rể</a></li>
+                    <li><a href="#">Phụ Kiện</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Liên Hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Đường Nam Kỳ Khởi Nghĩa, Quận 1, TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 090 123 4567</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@bestwedding.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Best Wedding. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/controllers/BaseController.js"></script>
+    <script type="module" src="js/controllers/ProductDetailController.js"></script>
+</body>
+
+</html>

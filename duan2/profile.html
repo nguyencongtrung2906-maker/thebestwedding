@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân | Best Wedding - Tinh Hoa Mùa Cưới</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Trang Chủ</a></li>
+                    <li><a href="products.html" class="nav-link">Sản Phẩm</a></li>
+                </ul>
+            </nav>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">BEST WEDDING</span>
+                </a>
+            </div>
+            <div class="header-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." class="search-input">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <a href="login.html" class="icon-link" id="userIconLink" title="Đăng nhập"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="icon-link" title="Giỏ hàng"><i class="fa-solid fa-bag-shopping"></i><span
+                        class="cart-count">0</span></a>
+                <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-section">
+        <div class="container profile-container">
+            <!-- Sidebar -->
+            <aside class="profile-sidebar">
+                <div class="user-brief">
+                    <div class="user-avatar" id="avatarInitial">U</div>
+                    <h3 id="displayUsername">Tên Khách Hàng</h3>
+                    <p id="displayEmail" style="font-size: 13px; color: #888;">email@example.com</p>
+                </div>
+                <nav class="profile-nav">
+                    <ul>
+                        <li><div class="profile-nav-link active" data-tab="personal-info"><i class="fa-regular fa-id-card"></i> Thông tin cá nhân</div></li>
+                        <li><div class="profile-nav-link" data-tab="order-history"><i class="fa-solid fa-box-open"></i> Lịch sử đơn hàng</div></li>
+                        <li><div class="profile-nav-link" data-tab="security"><i class="fa-solid fa-shield-halved"></i> Bảo mật</div></li>
+                        <li id="adminLinkItem" style="display: none;"><a href="admin.html" class="profile-nav-link"><i class="fa-solid fa-user-shield"></i> Trang quản trị</a></li>
+                        <li><div class="profile-nav-link logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất</div></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <section class="profile-content">
+                <!-- Tab: Personal Info -->
+                <div id="personal-info" class="content-pane active">
+                    <div class="content-header">
+                        <h2>Thông Tin Cá Nhân</h2>
+                    </div>
+                    <form class="auth-form">
+                        <div class="info-grid">
+                            <div class="form-group">
+                                <label for="profile-name">Họ và tên</label>
+                                <input type="text" id="profile-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email">Email</label>
+                                <input type="email" id="profile-email" readonly style="background-color: #f9f9f9; color: #888; cursor: not-allowed;">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-phone">Số điện thoại</label>
+                                <input type="tel" id="profile-phone" placeholder="Nhập số điện thoại">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profile-address">Địa chỉ nhận hàng</label>
+                                <input type="text" id="profile-address" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn auth-btn" style="margin-top: 20px;">Cập Nhật Thông Tin</button>
+                    </form>
+                </div>
+
+                <!-- Tab: Order History -->
+                <div id="order-history" class="content-pane">
+                    <div class="content-header">
+                        <h2>Lịch Sử Đơn Hàng</h2>
+                    </div>
+                    
+                    <div class="dash-stats">
+                        <div class="stat-card">
+                            <h4>Tổng đơn hàng</h4>
+                            <p>02</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Đã hoàn thành</h4>
+                            <p>01</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Đang vận chuyển</h4>
+                            <p>01</p>
+                        </div>
+                    </div>
+
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn hàng</th>
+                                <th>Ngày đặt</th>
+                                <th>Trạng thái</th>
+                                <th>Tổng tiền</th>
+                                <th style="text-align: right;">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Mã đơn hàng">#BW-9921</td>
+                                <td data-label="Ngày đặt">15/03/2024</td>
+                                <td data-label="Trạng thái"><span class="status-badge status-completed">Đã hoàn thành</span></td>
+                                <td data-label="Tổng tiền">22.500.000 ₫</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Mã đơn hàng">#BW-1024</td>
+                                <td data-label="Ngày đặt">25/03/2024</td>
+                                <td data-label="Trạng thái"><span class="status-badge status-shipped">Đang giao hàng</span></td>
+                                <td data-label="Tổng tiền">8.500.000 ₫</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tab: Security -->
+                <div id="security" class="content-pane">
+                    <div class="content-header">
+                        <h2>Bảo Mật Tài Khoản</h2>
+                    </div>
+                    <form class="auth-form">
+                        <div class="form-group">
+                            <label for="current-pw">Mật khẩu hiện tại</label>
+                            <input type="password" id="current-pw" placeholder="********">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-pw">Mật khẩu mới</label>
+                            <input type="password" id="new-pw" placeholder="Tối thiểu 6 ký tự">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-new-pw">Xác nhận mật khẩu mới</label>
+                            <input type="password" id="confirm-new-pw" placeholder="Nhập lại mật khẩu mới">
+                        </div>
+                        <button type="submit" class="btn auth-btn" style="margin-top: 20px;">Đổi Mật Khẩu</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer (Standardized) -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <span class="logo-text">BEST WEDDING</span>
+                <p>Khám phá phong cách dẫn đầu xu hướng mùa cưới năm nay với những thiết kế tinh tế và độc bản.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Liên Kết Nhanh</h3>
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="products.html">Sản Phẩm</a></li>
+                    <li><a href="#">Bộ Sưu Tập</a></li>
+                    <li><a href="#">Dịch Vụ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Liên Hệ</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Đường Nam Kỳ Khởi Nghĩa, Quận 1, TP.HCM</p>
+                <p><i class="fa-solid fa-phone"></i> 0900 123 456</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@bestwedding.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Best Wedding. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Detail Modal -->
+    <div id="orderDetailModal" class="admin-modal-overlay">
+        <div class="admin-modal">
+            <div class="modal-header">
+                <h3 id="orderDetailTitle">Chi Tiết Đơn Hàng #BW-0000</h3>
+                <button class="close-modal" onclick="closeAdminModal()">&times;</button>
+            </div>
+            <div class="modal-body order-detail-content">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/controllers/BaseController.js"></script>
+    <script type="module" src="js/controllers/ProfileController.js"></script>
+</body>
+</html>
